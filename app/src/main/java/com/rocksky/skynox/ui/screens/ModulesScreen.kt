@@ -42,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -123,7 +124,8 @@ fun ModulesScreen() {
                     Modifier
                         .clip(RoundedCornerShape(20.dp))
                         .background(
-                            if (selected) SkyNoxColors.AccentGradientHorizontal else SkyNoxColors.SurfaceHigh
+                            if (selected) SkyNoxColors.AccentGradientHorizontal
+                            else Brush.horizontalGradient(listOf(SkyNoxColors.SurfaceHigh, SkyNoxColors.SurfaceHigh))
                         )
                         .border(
                             1.dp,
