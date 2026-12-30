@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
@@ -70,7 +70,6 @@ fun HomeScreen(onOpenHost: () -> Unit) {
                 Box(
                     modifier = Modifier
                         .size(74.dp)
-                        .clip(CircleShape)
                         .background(SkyNoxColors.AccentGradient),
                     contentAlignment = Alignment.Center
                 ) {
@@ -109,8 +108,6 @@ fun HomeScreen(onOpenHost: () -> Unit) {
                 Box(
                     modifier = Modifier
                         .size(190.dp, 72.dp)
-                        .alpha(if (mcReady) 1f else 0.45f)
-                        .clip(RoundedCornerShape(36.dp))
                         .background(
                             Brush.horizontalGradient(
                                 listOf(SkyNoxColors.Crimson, SkyNoxColors.Magenta, SkyNoxColors.Purple)
