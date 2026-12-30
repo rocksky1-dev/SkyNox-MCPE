@@ -9,6 +9,7 @@ import android.view.MotionEvent
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -181,10 +182,9 @@ class GameHostActivity : ComponentActivity() {
                             text = if (SafeModeGuard.isSafeMode()) "Preview Host (safe mode blocks hooks)" else "Open Preview Host",
                             icon = Icons.Filled.PlayArrow,
                             enabled = !SafeModeGuard.isSafeMode() && SkyNoxBridge.isLibraryLoaded,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            startPreviewHost(this@GameHostActivity)
-                        }
+                            modifier = Modifier.fillMaxWidth(),
+                            onClick = { startPreviewHost(this@GameHostActivity) }
+                        )
                     }
                 }
 
@@ -201,15 +201,16 @@ class GameHostActivity : ComponentActivity() {
                         GhostButton(
                             text = "Launch Minecraft",
                             icon = Icons.Filled.PlayArrow,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            scope.launch {
-                                SafeModeGuard.beginLaunch(context, "external-minecraft")
-                                val ok = SkyNoxBridge.launchMinecraftIntent(context)
-                                if (ok) SafeModeGuard.markStable(context)
-                                else SkyNoxBridge.toastOnMain(context, "Minecraft Bedrock is not installed")
+                            modifier = Modifier.fillMaxWidth(),
+                            onClick = {
+                                scope.launch {
+                                    SafeModeGuard.beginLaunch(context, "external-minecraft")
+                                    val ok = SkyNoxBridge.launchMinecraftIntent(context)
+                                    if (ok) SafeModeGuard.markStable(context)
+                                    else SkyNoxBridge.toastOnMain(context, "Minecraft Bedrock is not installed")
+                                }
                             }
-                        }
+                        )
                     }
                 }
 

@@ -91,12 +91,13 @@ fun ProfilesScreen() {
                     GhostButton(
                         text = "Save as new",
                         icon = Icons.Filled.Add,
-                        enabled = newName.isNotBlank()
-                    ) {
-                        if (AppState.createProfile(newName.trim())) {
-                            newName = ""
+                        enabled = newName.isNotBlank(),
+                        onClick = {
+                            if (AppState.createProfile(newName.trim())) {
+                                newName = ""
+                            }
                         }
-                    }
+                    )
                 }
                 if (AppState.lastError != null) {
                     Spacer(Modifier.height(6.dp))

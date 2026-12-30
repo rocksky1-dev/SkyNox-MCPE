@@ -127,8 +127,8 @@ class PreviewScene : GLSurfaceView.Renderer {
     }
 
     fun surfaceSize(width: Int, height: Int) {
-        surfaceWidth = width
-        surfaceHeight = height
+        surfaceWidth = width.toFloat()
+        surfaceHeight = height.toFloat()
     }
 
     private var surfaceWidth = 1f

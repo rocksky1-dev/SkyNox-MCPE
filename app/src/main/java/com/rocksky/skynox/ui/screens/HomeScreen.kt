@@ -166,10 +166,9 @@ fun HomeScreen(onOpenHost: () -> Unit) {
                         height = 62.dp,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 10.dp)
-                    ) {
-                        onOpenHost()
-                    }
+                            .padding(horizontal = 10.dp),
+                        onClick = onOpenHost
+                    )
                 }
                 Spacer(Modifier.height(8.dp))
                 Text(

@@ -93,18 +93,19 @@ fun ServersScreen() {
                     GhostButton(
                         text = if (busy) "Pinging..." else "Ping",
                         icon = if (busy) Icons.Filled.Speed else Icons.Filled.WifiTethering,
-                        enabled = !busy && address.isNotBlank()
-                    ) {
-                        busy = true
-                        scope.launch {
-                            val r = ServerPinger.ping(address)
-                            result = r
-                            if (r.ok) {
-                                history.value = (listOf(address to r) + history.value.filterNot { it.first == address }).take(8)
+                        enabled = !busy && address.isNotBlank(),
+                        onClick = {
+                            busy = true
+                            scope.launch {
+                                val r = ServerPinger.ping(address)
+                                result = r
+                                if (r.ok) {
+                                    history.value = (listOf(address to r) + history.value.filterNot { it.first == address }).take(8)
+                                }
+                                busy = false
                             }
-                            busy = false
                         }
-                    }
+                    )
                 }
                 Text(
                     "Works with any Bedrock/RakNet server. SkyNox never proxies this through any server of its own: the ping goes straight from your device.",

@@ -117,7 +117,7 @@ fun ModulesScreen() {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.horizontalScroll(rememberScrollState())
         ) {
-            listOf("All") + AppState.categories.forEach { cat ->
+            (listOf("All") + AppState.categories).forEach { cat ->
                 val selected = category == cat
                 Box(
                     Modifier

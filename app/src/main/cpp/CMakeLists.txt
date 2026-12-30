@@ -19,7 +19,9 @@ set(IMGUI_SOURCES
     ${IMGUI_DIR}/backends/imgui_impl_opengl3.cpp
 )
 
-file(GLOB_RECURSE SKYNOX_SOURCES
+# Explicit, non-recursive globs: the source tree is exactly two levels deep and third_party must
+# never be walked by a recursive glob.
+file(GLOB SKYNOX_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/main.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/*.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/graphics/*.cpp
@@ -32,6 +34,8 @@ file(GLOB_RECURSE SKYNOX_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/modules/pvp/*.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/modules/utility/*.cpp
 )
+# Hard guarantee: nothing from third_party (ImGui examples, demos) can ever enter the target.
+list(FILTER SKYNOX_SOURCES EXCLUDE REGEX "third_party")
 
 add_library(skynox SHARED ${SKYNOX_SOURCES} ${IMGUI_SOURCES})
 
