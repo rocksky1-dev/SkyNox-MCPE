@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import android.util.Log
 import com.rocksky.skynox.bridge.CoreController
+import com.rocksky.skynox.launcher.CrashReporter
 import com.rocksky.skynox.launcher.SafeModeGuard
 
 /**
@@ -22,6 +23,13 @@ class SkyNoxApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // First: capture every uncaught exception as a readable text file (Download/SkyNox-crash.txt)
+        // so crashes on any device can be diagnosed without adb/logcat.
+        try {
+            CrashReporter.install(this)
+        } catch (t: Throwable) {
+            Log.w("SkyNoxApp", "CrashReporter install failed", t)
+        }
         try {
             SafeModeGuard.init(this)
         } catch (t: Throwable) {

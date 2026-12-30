@@ -9,6 +9,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -84,10 +86,41 @@ class MainActivity : ComponentActivity() {
         SkyNoxBridge.attachActivity(this)
         SafeModeGuard.init(this)
 
-        setContent {
-            SkyNoxTheme {
-                LauncherRoot()
+        try {
+            setContent {
+                SkyNoxTheme {
+                    LauncherRoot()
+                }
             }
+        } catch (t: Throwable) {
+            // Never hard-crash on a composition error: save the report and show it on screen.
+            CrashReporter.saveNow(this, t)
+            showErrorScreen(t)
+        }
+    }
+
+    @Composable
+    private fun ErrorScreen(report: String) {
+        // Deliberately minimal Compose (no custom theme/components) so the report always renders.
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp)
+        ) {
+            Text("SkyNox could not start", color = Color(0xFFFF606C), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text("Full crash report (also saved to Download/SkyNox-crash.txt):", color = Color(0xFFA9A2BE), fontSize = 12.sp)
+            Spacer(Modifier.height(8.dp))
+            Text(report, color = Color(0xFFF8F7FC), fontSize = 11.sp, lineHeight = 15.sp)
+        }
+    }
+
+    private fun showErrorScreen(t: Throwable) {
+        val sw = java.io.StringWriter()
+        t.printStackTrace(java.io.PrintWriter(sw))
+        val report = "SkyNox 1.0.0 startup error\n${sw}"
+        setContent {
+            ErrorScreen(report)
         }
     }
 

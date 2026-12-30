@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.rocksky.skynox.bridge.SkyNoxBridge
+import com.rocksky.skynox.launcher.CrashReporter
 import com.rocksky.skynox.ui.AppState
 import com.rocksky.skynox.ui.components.GhostButton
 import com.rocksky.skynox.ui.components.SectionTitle
@@ -58,8 +59,17 @@ fun LogsScreen() {
 
     androidx.compose.runtime.LaunchedEffect(Unit) {
         AppState.refresh()
-        logText = SkyNoxBridge.getLogTail(24576)
-        hasCrash = logText.contains("native_crash.log") || logText.contains("native crash")
+        val native = SkyNoxBridge.getLogTail(24576)
+        val kotlinCrash = CrashReporter.lastCrash(context)
+        logText = buildString {
+            if (kotlinCrash != null) {
+                append("== LAST JAVA/COMPOSE CRASH (also in Download/SkyNox-crash.txt) ==\n")
+                append(kotlinCrash)
+                append("\n\n")
+            }
+            append(native)
+        }
+        hasCrash = logText.contains("native_crash.log") || logText.contains("native crash") || kotlinCrash != null
         refreshedAt = System.currentTimeMillis()
     }
 
@@ -82,8 +92,17 @@ fun LogsScreen() {
                 text = "Refresh",
                 icon = Icons.Filled.Refresh,
                 onClick = {
-                    logText = SkyNoxBridge.getLogTail(24576)
-                    hasCrash = logText.contains("native_crash.log") || logText.contains("native crash")
+                    val native = SkyNoxBridge.getLogTail(24576)
+                    val kotlinCrash = CrashReporter.lastCrash(context)
+                    logText = buildString {
+                        if (kotlinCrash != null) {
+                            append("== LAST JAVA/COMPOSE CRASH (also in Download/SkyNox-crash.txt) ==\n")
+                            append(kotlinCrash)
+                            append("\n\n")
+                        }
+                        append(native)
+                    }
+                    hasCrash = logText.contains("native_crash.log") || logText.contains("native crash") || kotlinCrash != null
                     refreshedAt = System.currentTimeMillis()
                 }
             )

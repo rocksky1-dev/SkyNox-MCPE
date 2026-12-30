@@ -101,13 +101,37 @@ class GameHostActivity : ComponentActivity() {
             attemptDone = true
         }
 
-        setContent {
-            SkyNoxTheme {
-                if (previewActive) {
-                    PreviewHostSurface()
-                } else {
-                    HostStatusScreen()
+        try {
+            setContent {
+                SkyNoxTheme {
+                    if (previewActive) {
+                        PreviewHostSurface()
+                    } else {
+                        HostStatusScreen()
+                    }
                 }
+            }
+        } catch (t: Throwable) {
+            CrashReporter.saveNow(this, t)
+            showErrorScreen(t)
+        }
+    }
+
+    private fun showErrorScreen(t: Throwable) {
+        val sw = java.io.StringWriter()
+        t.printStackTrace(java.io.PrintWriter(sw))
+        val report = "SkyNox Game Host startup error\n${sw}"
+        setContent {
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp)
+            ) {
+                Text("SkyNox Game Host could not start", color = androidx.compose.ui.graphics.Color(0xFFFF606C), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                Text("Full crash report (also saved to Download/SkyNox-crash.txt):", color = androidx.compose.ui.graphics.Color(0xFFA9A2BE), fontSize = 12.sp)
+                Spacer(Modifier.height(8.dp))
+                Text(report, color = androidx.compose.ui.graphics.Color(0xFFF8F7FC), fontSize = 11.sp, lineHeight = 15.sp)
             }
         }
     }
