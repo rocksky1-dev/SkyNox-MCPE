@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="skynox_bg">#0B0A10</color>
+    <color name="skynox_surface">#13111C</color>
+    <color name="skynox_magenta">#F24898</color>
+    <color name="skynox_purple">#B252FF</color>
+    <color name="skynox_crimson">#FF606C</color>
+</resources>

@@ -1,0 +1,32 @@
+# Gradle
+.gradle/
+build/
+app/build/
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Kotlin
+*.class
+
+# Logs / OS
+*.log
+.DS_Store
+
+# Native build outputs that belong to the build dir
+obj/
+libs/
+
+# Signing (never commit keystores)
+*.jks
+*.keystore
+
+# GitHub Actions scratch
+SkyNox.apk

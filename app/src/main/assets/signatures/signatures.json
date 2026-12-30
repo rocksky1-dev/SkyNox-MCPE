@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "readme": [
+    "SkyNox AOB signature registry for libminecraftpe.so.",
+    "Patterns use IDA-style hex bytes with '??' wildcards and must match inside an executable PT_LOAD segment.",
+    "The scanner never guesses: a missing signature resolves to nullptr, the dependent module reports",
+    "'Needs engine signature' in the ClickGUI and nothing is written to game memory.",
+    "Entries under 'default' apply to every game version unless overridden under 'versions.<versionCode>'.",
+    "No pattern is bundled yet: Minecraft Bedrock is shipped with PairIP code protection, so reliable",
+    "patterns for the installed build have not been verified. Add verified patterns here per version;",
+    "no other source file needs to change for the scanner to pick them up."
+  ],
+  "default": {
+    "gameVersion": "any",
+    "signatures": {}
+  },
+  "versions": {
+    "972607101": {
+      "gameVersion": "1.26.71.1",
+      "notes": "Installed build on the development device. libminecraftpe.so is PairIP-protected and exports only JNI_OnLoad; no AOB signatures have been verified for this build, so engine-gated modules stay inactive.",
+      "signatures": {}
+    }
+  }
+}
