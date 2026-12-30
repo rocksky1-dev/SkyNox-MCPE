@@ -117,6 +117,12 @@ class GameHostActivity : ComponentActivity() {
             CrashReporter.saveNow(this, t)
             showErrorScreen(t)
         }
+
+        // PLAY means play: boot straight into the game session (floating mod button + ClickGUI).
+        // The status screen stays one back-press away when something needs attention.
+        if (!SafeModeGuard.isSafeMode() && CoreController.ensureInitialized(this)) {
+            startPreviewHost(this)
+        }
     }
 
     private fun showErrorScreen(t: Throwable) {
