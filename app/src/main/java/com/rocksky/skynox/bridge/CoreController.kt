@@ -67,7 +67,10 @@ object CoreController {
     }
 
     fun bind(context: Context) {
-        if (!::appContext.isInitialized) appContext = context.applicationContext
+        val resolved = context.applicationContext ?: context
+        if (!::appContext.isInitialized || (appContext !== resolved && context.applicationContext != null)) {
+            appContext = resolved
+        }
     }
 
     /** Loads libskynox and initialises the native core once. Safe to call from any thread. */

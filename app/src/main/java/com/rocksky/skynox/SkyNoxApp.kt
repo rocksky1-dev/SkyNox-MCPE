@@ -18,11 +18,16 @@ class SkyNoxApp : Application() {
 
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
-        CoreController.bind(base)
+        // Never touch base.applicationContext here: it is null on Android until onCreate().
     }
 
     override fun onCreate() {
         super.onCreate()
+        try {
+            CoreController.bind(this)
+        } catch (t: Throwable) {
+            Log.e("SkyNoxApp", "CoreController bind failed", t)
+        }
         // First: capture every uncaught exception as a readable text file (Download/SkyNox-crash.txt)
         // so crashes on any device can be diagnosed without adb/logcat.
         try {

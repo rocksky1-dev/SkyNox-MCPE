@@ -43,7 +43,7 @@ object SafeModeGuard {
     @Synchronized
     fun init(context: Context) {
         if (::prefs.isInitialized) return
-        val app = context.applicationContext
+        val app = context.applicationContext ?: context
         prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
         val clean = prefs.getBoolean(KEY_CLEAN, true)
